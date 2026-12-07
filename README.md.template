@@ -1,0 +1,22 @@
+# go-service-template
+
+[![Tests](https://github.com/rotationalio/go-service-template/actions/workflows/tests.yaml/badge.svg)](https://github.com/rotationalio/go-service-template/actions/workflows/tests.yaml)
+
+TODO: Describe your project here. This repository was created from the [go-service-template](https://github.com/rotationalio/go-service-template) project template — replace this README with documentation for your service instead.
+
+HTTP service template for Go: Gin, configuration via environment variables, OpenTelemetry hooks, and a small web UI shell.
+
+## Local development
+
+Copy `.env.template` to `.env` and adjust values. Build and run:
+
+```bash
+go build -o bin/ ./cmd/go-service-template/
+./bin/go-service-template serve
+```
+
+Or use [Air](https://github.com/air-verse/air) with [`.air.toml`](.air.toml).
+
+## License
+
+This project is licensed under the BSD 3-Clause License. See [`LICENSE`](./LICENSE) for details.
