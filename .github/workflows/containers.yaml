@@ -36,7 +36,7 @@ jobs:
           # list of Docker images to use as basenames for tags
           # this should be configured for each container built
           images: |
-            trisacrypto/leidex
+            trisa/leidex
           tags: |
             type=semver,pattern={{raw}}
             type=semver,pattern={{version}}
