@@ -14,12 +14,12 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"go.opentelemetry.io/otel"
-	"go.opentelemetry.io/otel/attribute"
-	"go.opentelemetry.io/otel/trace"
 	"github.com/trisacrypto/leidex/pkg"
 	"github.com/trisacrypto/leidex/pkg/config"
 	"github.com/trisacrypto/leidex/pkg/telemetry"
+	"go.opentelemetry.io/otel"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/trace"
 	"go.rtnl.ai/x/probez"
 	"go.rtnl.ai/x/rlog"
 )

@@ -9,18 +9,23 @@ on:
     branches:
       - main
 
+# Cancel earlier runs of this workflow on the same PR when a new commit is pushed.
+# Pushes to main/tags keep all runs (cancel-in-progress only fires for pull_request events).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   leidex:
     name: leidex
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set Environment
         id: vars
         run: |
-          echo "tag=${GITHUB_REF#refs/*/}" >> $GITHUB_OUTPUT
           echo "revision=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
           echo "build_date=$(date -u +%Y-%m-%d)" >> $GITHUB_OUTPUT
 
@@ -32,7 +37,6 @@ jobs:
           # this should be configured for each container built
           images: |
             trisacrypto/leidex
-            gcr.io/trisacrypto-habanero/leidex
           tags: |
             type=semver,pattern={{raw}}
             type=semver,pattern={{version}}
@@ -53,13 +57,14 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_ACCESS_TOKEN }}
 
-      - name: Login to GCR
-        if: github.event_name != 'pull_request'
+      # The base images in the Dockerfile are pulled from dhi.io, which does not allow
+      # anonymous pulls, so this login is required on every event including pull requests.
+      - name: Login to Docker Hardened Images
         uses: docker/login-action@v4
         with:
-          registry: gcr.io
-          username: _json_key
-          password: ${{ secrets.GCR_SERVICE_ACCOUNT }}
+          registry: dhi.io
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_ACCESS_TOKEN }}
 
       - name: Build and push
         id: docker_build
@@ -71,6 +76,10 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           platforms: linux/amd64,linux/arm64
+          # mode=max also exports the builder stage layers (e.g. go mod download), which
+          # are not part of the final image and would not be cached otherwise.
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
           build-args: |
             GIT_REVISION=${{ steps.vars.outputs.revision }}
             BUILD_DATE=${{ steps.vars.outputs.build_date }}

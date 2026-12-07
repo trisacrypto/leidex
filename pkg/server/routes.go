@@ -1,23 +1,13 @@
 package server
 
 import (
-	"net/http"
-	"os"
-	"path/filepath"
-
 	"github.com/gin-gonic/gin"
-	"go.rtnl.ai/gimlet/logger"
 	"github.com/trisacrypto/leidex/pkg"
 	"github.com/trisacrypto/leidex/pkg/telemetry"
-	"github.com/trisacrypto/leidex/pkg/web"
+	"go.rtnl.ai/gimlet/logger"
 )
 
 func (s *Server) setupRoutes() (err error) {
-	// Setup HTML template renderer.
-	if s.router.HTMLRender, err = web.NewRender(web.Templates()); err != nil {
-		return err
-	}
-
 	// Create observability middleware
 	var observability gin.HandlerFunc
 	if observability, err = telemetry.Middleware(); err != nil {
@@ -61,24 +51,11 @@ func (s *Server) setupRoutes() (err error) {
 	s.router.GET("/not-allowed", s.NotAllowed)
 	s.router.GET("/error", s.InternalError)
 
-	// Static Assets
-	if s.conf.Static.Serve {
-		s.router.StaticFS(s.conf.Static.URL, http.FS(os.DirFS(s.conf.Static.Root)))
-		s.router.StaticFile("/favicon.ico", filepath.Join(s.conf.Static.Root, "favicon.ico"))
-		s.router.StaticFile("/robots.txt", filepath.Join(s.conf.Static.Root, "robots.txt"))
-	}
-
 	// Unauthenticated API Routes
 	v1o := s.router.Group("/v1")
 	{
 		// Status/Heartbeat endpoint
 		v1o.GET("/status", s.Status)
-	}
-
-	// Unauthenticated UI Routes
-	uio := s.router.Group("")
-	{
-		uio.GET("/", s.Index)
 	}
 
 	return nil
