@@ -10,11 +10,11 @@ import (
 
 // Version component constants for the current build.
 const (
-	VersionMajor         = 0
-	VersionMinor         = 1
+	VersionMajor         = 1
+	VersionMinor         = 0
 	VersionPatch         = 0
 	VersionReleaseLevel  = "alpha"
-	VersionReleaseNumber = 0
+	VersionReleaseNumber = 1
 )
 
 // Set the GitVersion via -ldflags="-X 'github.com/trisacrypto/leidex/pkg.GitVersion=$(git rev-parse --short HEAD)'"
