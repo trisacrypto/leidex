@@ -26,10 +26,10 @@ import (
 
 const (
 	ServiceName       = "leidex"
-	ReadHeaderTimeout = 20 * time.Second
-	WriteTimeout      = 20 * time.Second
-	IdleTimeout       = 180 * time.Second
-	ShutdownTimeout   = 45 * time.Second
+	ReadHeaderTimeout = 120 * time.Second
+	WriteTimeout      = 240 * time.Second
+	IdleTimeout       = 360 * time.Second
+	ShutdownTimeout   = 60 * time.Second
 )
 
 var (

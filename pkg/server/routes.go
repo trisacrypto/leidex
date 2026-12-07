@@ -1,8 +1,11 @@
 package server
 
 import (
+	"net/http"
+
 	"github.com/gin-gonic/gin"
 	"github.com/trisacrypto/leidex/pkg"
+	"github.com/trisacrypto/leidex/pkg/mcp"
 	"github.com/trisacrypto/leidex/pkg/telemetry"
 	"go.rtnl.ai/gimlet/logger"
 )
@@ -66,6 +69,13 @@ func (s *Server) setupRoutes() (err error) {
 		v1a.GET("/entity/lookup", s.LookupEntity)
 		v1a.GET("/entity/search", s.SearchEntity)
 	}
+
+	// MCP streamable HTTP endpoint (stateless, so GET and DELETE reply 405)
+	s.router.Match(
+		[]string{http.MethodPost, http.MethodGet, http.MethodDelete},
+		"/mcp",
+		gin.WrapH(mcp.Handler()),
+	)
 
 	return nil
 }
