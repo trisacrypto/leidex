@@ -17,7 +17,7 @@ const Prefix = "leidex"
 // are loaded from the environment and should be validated before use.
 type Config struct {
 	Maintenance    bool              `default:"false" desc:"if true the server will start in maintenance mode"`
-	Mode           string            `default:"release" desc:"specify the mode of the gin server (release, debug, testing)"`
+	Mode           string            `default:"release" desc:"specify the mode of the gin server (release, debug, test)"`
 	LogLevel       rlog.LevelDecoder `default:"info" split_words:"true" desc:"set the log level for the server"`
 	ConsoleLog     bool              `default:"false" split_words:"true" desc:"if true the server will log to the console in text format"`
 	BindAddr       string            `default:":8000" split_words:"true" desc:"the ip address and port to bind the server to"`

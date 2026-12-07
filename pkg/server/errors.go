@@ -9,8 +9,10 @@ import (
 )
 
 var (
-	ErrNotFound   = errors.New("resource not found")
-	ErrNotAllowed = errors.New("method not allowed")
+	ErrNotFound    = errors.New("resource not found")
+	ErrNotAllowed  = errors.New("method not allowed")
+	ErrMissingLEI  = errors.New("specify one or more non-empty lei query parameters")
+	ErrInvalidName = errors.New("specify exactly one non-empty name query parameter")
 )
 
 // Render the not found error page

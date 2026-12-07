@@ -13,7 +13,6 @@ import (
 	"github.com/trisacrypto/leidex/pkg/config"
 
 	"go.opentelemetry.io/otel"
-	"go.opentelemetry.io/otel/log/global"
 	"go.opentelemetry.io/otel/propagation"
 	"go.opentelemetry.io/otel/sdk/log"
 	"go.opentelemetry.io/otel/sdk/metric"
@@ -147,7 +146,7 @@ func setup(ctx context.Context) {
 		return
 	}
 	shutdown = append(shutdown, upLoggerProvider.Shutdown)
-	global.SetLoggerProvider(upLoggerProvider)
+	otel.SetLoggerProvider(upLoggerProvider)
 
 	// Initialize application logging
 	if err = initializeLogging(); err != nil {

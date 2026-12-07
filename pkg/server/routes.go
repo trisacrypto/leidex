@@ -58,5 +58,14 @@ func (s *Server) setupRoutes() (err error) {
 		v1o.GET("/status", s.Status)
 	}
 
+	// Authenticated API Routes
+	v1a := s.router.Group("/v1")
+	{
+		v1a.GET("/lei/validate", s.ValidateLEI)
+		v1a.GET("/lei/lookup", s.LookupLEI)
+		v1a.GET("/entity/lookup", s.LookupEntity)
+		v1a.GET("/entity/search", s.SearchEntity)
+	}
+
 	return nil
 }
