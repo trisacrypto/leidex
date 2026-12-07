@@ -17,10 +17,10 @@ const (
 	VersionReleaseNumber = 0
 )
 
-// Set the GitVersion via -ldflags="-X 'go.rtnl.ai/go-service-template/pkg.GitVersion=$(git rev-parse --short HEAD)'"
+// Set the GitVersion via -ldflags="-X 'github.com/trisacrypto/leidex/pkg.GitVersion=$(git rev-parse --short HEAD)'"
 var GitVersion string
 
-// Set the BuildDate via -ldflags="-X 'go.rtnl.ai/go-service-template/pkg.BuildDate=YYYY-MM-DD'"
+// Set the BuildDate via -ldflags="-X 'github.com/trisacrypto/leidex/pkg.BuildDate=YYYY-MM-DD'"
 var BuildDate string
 
 // Version returns the semantic version for the current build.

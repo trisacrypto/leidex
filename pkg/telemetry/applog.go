@@ -6,7 +6,7 @@ import (
 
 	otelslog "go.opentelemetry.io/contrib/bridges/otelslog"
 
-	"go.rtnl.ai/go-service-template/pkg/config"
+	"github.com/trisacrypto/leidex/pkg/config"
 	"go.rtnl.ai/x/rlog"
 	"go.rtnl.ai/x/rlog/console"
 )

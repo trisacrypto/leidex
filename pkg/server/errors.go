@@ -6,8 +6,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"
-	"go.rtnl.ai/go-service-template/pkg/api/v1"
-	"go.rtnl.ai/go-service-template/pkg/web/scene"
+	"github.com/trisacrypto/leidex/pkg/api/v1"
+	"github.com/trisacrypto/leidex/pkg/web/scene"
 )
 
 var (

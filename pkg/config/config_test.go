@@ -6,22 +6,22 @@ import (
 
 	"github.com/stretchr/testify/require"
 	"go.rtnl.ai/confire/contest"
-	"go.rtnl.ai/go-service-template/pkg/config"
+	"github.com/trisacrypto/leidex/pkg/config"
 	"go.rtnl.ai/x/rlog"
 )
 
 var testEnv = contest.Env{
-	"SVC_MAINTENANCE":       "true",
-	"SVC_MODE":              "debug",
-	"SVC_LOG_LEVEL":         "debug",
-	"SVC_CONSOLE_LOG":       "true",
-	"SVC_BIND_ADDR":         ":8888",
-	"SVC_ALLOWED_ORIGINS":   "http://localhost:8888",
-	"SVC_STATIC_SERVE":      "true",
-	"SVC_STATIC_ROOT":       "/tmp",
-	"SVC_STATIC_URL":        "/assets",
-	"SVC_TELEMETRY_ENABLED": "false",
-	"OTEL_SERVICE_NAME":     "go-service-template",
+	"LEIDEX_MAINTENANCE":       "true",
+	"LEIDEX_MODE":              "debug",
+	"LEIDEX_LOG_LEVEL":         "debug",
+	"LEIDEX_CONSOLE_LOG":       "true",
+	"LEIDEX_BIND_ADDR":         ":8888",
+	"LEIDEX_ALLOWED_ORIGINS":   "http://localhost:8888",
+	"LEIDEX_STATIC_SERVE":      "true",
+	"LEIDEX_STATIC_ROOT":       "/tmp",
+	"LEIDEX_STATIC_URL":        "/assets",
+	"LEIDEX_TELEMETRY_ENABLED": "false",
+	"OTEL_SERVICE_NAME":     "leidex",
 	"GIMLET_OTEL_SERVICE_ADDR": "localhost:8888",
 }
 
@@ -39,7 +39,7 @@ var validConfig = config.Config{
 	},
 	Telemetry: config.TelemetryConfig{
 		Enabled:     false,
-		ServiceName: "go-service-template",
+		ServiceName: "leidex",
 		ServiceAddr: "localhost:8888",
 	},
 }
@@ -57,11 +57,11 @@ func TestConfig(t *testing.T) {
 		t.Cleanup(testEnv.Set())
 
 		invalid := contest.Env{
-			"SVC_MODE": "invalid",
+			"LEIDEX_MODE": "invalid",
 		}
 
 		errs := map[string]string{
-			"SVC_MODE": "invalid configuration: mode gin mode must be one of: release, debug, test",
+			"LEIDEX_MODE": "invalid configuration: mode gin mode must be one of: release, debug, test",
 		}
 
 		for key := range invalid {

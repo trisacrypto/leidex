@@ -7,9 +7,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"go.rtnl.ai/gimlet/logger"
-	"go.rtnl.ai/go-service-template/pkg"
-	"go.rtnl.ai/go-service-template/pkg/telemetry"
-	"go.rtnl.ai/go-service-template/pkg/web"
+	"github.com/trisacrypto/leidex/pkg"
+	"github.com/trisacrypto/leidex/pkg/telemetry"
+	"github.com/trisacrypto/leidex/pkg/web"
 )
 
 func (s *Server) setupRoutes() (err error) {

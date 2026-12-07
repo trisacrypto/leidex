@@ -6,13 +6,13 @@ import (
 
 	"github.com/stretchr/testify/require"
 	"go.rtnl.ai/confire/contest"
-	"go.rtnl.ai/go-service-template/pkg/config"
-	"go.rtnl.ai/go-service-template/pkg/web"
+	"github.com/trisacrypto/leidex/pkg/config"
+	"github.com/trisacrypto/leidex/pkg/web"
 )
 
 var env = contest.Env{
-	"SVC_STATIC_SERVE": "true",
-	"SVC_STATIC_ROOT":  "./static",
+	"LEIDEX_STATIC_SERVE": "true",
+	"LEIDEX_STATIC_ROOT":  "./static",
 }
 
 func TestRender(t *testing.T) {
@@ -26,8 +26,8 @@ func TestRender(t *testing.T) {
 
 func TestStaticServe(t *testing.T) {
 	staticEnv := contest.Env{
-		"SVC_STATIC_SERVE": "true",
-		"SVC_STATIC_ROOT":  "./static",
+		"LEIDEX_STATIC_SERVE": "true",
+		"LEIDEX_STATIC_ROOT":  "./static",
 	}
 	t.Cleanup(staticEnv.Set())
 	t.Cleanup(config.Reset)
@@ -45,8 +45,8 @@ func TestStaticServe(t *testing.T) {
 
 func TestStaticCDN(t *testing.T) {
 	cdnEnv := contest.Env{
-		"SVC_STATIC_SERVE": "false",
-		"SVC_STATIC_URL":   "https://cdn.example.com/",
+		"LEIDEX_STATIC_SERVE": "false",
+		"LEIDEX_STATIC_URL":   "https://cdn.example.com/",
 	}
 	t.Cleanup(cdnEnv.Set())
 	t.Cleanup(config.Reset)

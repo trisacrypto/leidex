@@ -13,7 +13,7 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin/render"
-	"go.rtnl.ai/go-service-template/pkg/config"
+	"github.com/trisacrypto/leidex/pkg/config"
 	"go.rtnl.ai/x/rlog"
 	"golang.org/x/text/cases"
 	"golang.org/x/text/language"

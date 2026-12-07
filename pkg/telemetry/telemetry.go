@@ -10,7 +10,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"go.rtnl.ai/gimlet/o11y"
-	"go.rtnl.ai/go-service-template/pkg/config"
+	"github.com/trisacrypto/leidex/pkg/config"
 
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/log/global"
@@ -22,7 +22,7 @@ import (
 )
 
 const (
-	DefaultServiceName = "go-service-template"
+	DefaultServiceName = "leidex"
 )
 
 type shutdownFn func(ctx context.Context) error

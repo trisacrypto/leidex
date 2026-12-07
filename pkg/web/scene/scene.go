@@ -9,7 +9,7 @@ import (
 	"maps"
 
 	"github.com/gin-gonic/gin"
-	"go.rtnl.ai/go-service-template/pkg"
+	"github.com/trisacrypto/leidex/pkg"
 )
 
 var (

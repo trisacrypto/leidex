@@ -1,4 +1,4 @@
-module go.rtnl.ai/go-service-template
+module github.com/trisacrypto/leidex
 
 go 1.26.1
 

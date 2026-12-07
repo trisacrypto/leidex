@@ -15,7 +15,7 @@ ARG TARGETARCH
 ARG TARGETPLATFORM
 
 # Use modules for dependencies
-WORKDIR $GOPATH/src/go.rtnl.ai/go-service-template
+WORKDIR $GOPATH/src/github.com/trisacrypto/leidex
 
 COPY go.mod .
 COPY go.sum .
@@ -34,26 +34,26 @@ COPY pkg/ pkg/
 COPY cmd/ cmd/
 
 # Build the service binary
-RUN go build -o /go/bin/go-service-template \
-  -ldflags="-X 'go.rtnl.ai/go-service-template/pkg.GitVersion=${GIT_REVISION}' -X 'go.rtnl.ai/go-service-template/pkg.BuildDate=${BUILD_DATE}'" \
-  ./cmd/go-service-template
+RUN go build -o /go/bin/leidex \
+  -ldflags="-X 'github.com/trisacrypto/leidex/pkg.GitVersion=${GIT_REVISION}' -X 'github.com/trisacrypto/leidex/pkg.BuildDate=${BUILD_DATE}'" \
+  ./cmd/leidex
 
 # Final stage
 FROM ${FINAL_IMAGE} AS final
 
-LABEL maintainer="go-service-template"
-LABEL description="HTTP service built from go.rtnl.ai/go-service-template."
+LABEL maintainer="leidex"
+LABEL description="HTTP service built from github.com/trisacrypto/leidex."
 
 # Copy the service binary
-COPY --from=builder /go/bin/go-service-template /usr/local/bin/go-service-template
+COPY --from=builder /go/bin/leidex /usr/local/bin/leidex
 
 # Copy the static assets
-COPY --from=builder /go/src/go.rtnl.ai/go-service-template/pkg/web/static /var/www/html
+COPY --from=builder /go/src/github.com/trisacrypto/leidex/pkg/web/static /var/www/html
 
-ENV SVC_STATIC_SERVE=true
-ENV SVC_STATIC_ROOT=/var/www/html
-ENV SVC_STATIC_URL=/static
+ENV LEIDEX_STATIC_SERVE=true
+ENV LEIDEX_STATIC_ROOT=/var/www/html
+ENV LEIDEX_STATIC_URL=/static
 
 EXPOSE 8000
 
-CMD [ "/usr/local/bin/go-service-template", "serve" ]
+CMD [ "/usr/local/bin/leidex", "serve" ]

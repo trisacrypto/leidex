@@ -5,8 +5,8 @@ tmp_dir = "tmp"
 
 [build]
 args_bin = ["serve"]
-bin = "./tmp/bin/go-service-template"
-cmd = "go build -ldflags=\"-X 'go.rtnl.ai/go-service-template/pkg.GitVersion=$(git rev-parse --short HEAD)'\" -o ./tmp/bin/go-service-template ./cmd/go-service-template"
+bin = "./tmp/bin/leidex"
+cmd = "go build -ldflags=\"-X 'github.com/trisacrypto/leidex/pkg.GitVersion=$(git rev-parse --short HEAD)'\" -o ./tmp/bin/leidex ./cmd/leidex"
 delay = 1000
 exclude_dir = [
   "assets",

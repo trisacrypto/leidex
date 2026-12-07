@@ -9,17 +9,17 @@ import (
 	"github.com/joho/godotenv"
 	"github.com/urfave/cli/v3"
 	confire "go.rtnl.ai/confire/usage"
-	"go.rtnl.ai/go-service-template/pkg"
-	"go.rtnl.ai/go-service-template/pkg/config"
-	"go.rtnl.ai/go-service-template/pkg/server"
+	"github.com/trisacrypto/leidex/pkg"
+	"github.com/trisacrypto/leidex/pkg/config"
+	"github.com/trisacrypto/leidex/pkg/server"
 )
 
 func main() {
 	godotenv.Load()
 
 	app := cli.Command{
-		Name:    "go-service-template",
-		Usage:   "HTTP service built from go-service-template.",
+		Name:    "leidex",
+		Usage:   "HTTP service leidex.",
 		Version: pkg.Version(false),
 		Commands: []*cli.Command{
 			{

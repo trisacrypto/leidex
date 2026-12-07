@@ -17,15 +17,15 @@ import (
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/trace"
-	"go.rtnl.ai/go-service-template/pkg"
-	"go.rtnl.ai/go-service-template/pkg/config"
-	"go.rtnl.ai/go-service-template/pkg/telemetry"
+	"github.com/trisacrypto/leidex/pkg"
+	"github.com/trisacrypto/leidex/pkg/config"
+	"github.com/trisacrypto/leidex/pkg/telemetry"
 	"go.rtnl.ai/x/probez"
 	"go.rtnl.ai/x/rlog"
 )
 
 const (
-	ServiceName       = "go-service-template"
+	ServiceName       = "leidex"
 	ReadHeaderTimeout = 20 * time.Second
 	WriteTimeout      = 20 * time.Second
 	IdleTimeout       = 180 * time.Second
@@ -33,7 +33,7 @@ const (
 )
 
 var (
-	tracer = otel.Tracer("go.rtnl.ai/go-service-template/server")
+	tracer = otel.Tracer("github.com/trisacrypto/leidex/server")
 )
 
 type Server struct {
@@ -123,7 +123,7 @@ func (s *Server) Serve() (err error) {
 
 	rlog.InfoAttrs(
 		context.Background(),
-		"go-service-template server started",
+		"leidex server started",
 		slog.String("url", s.URL()),
 		slog.String("version", pkg.Version(true)),
 		slog.Bool("maintenance", s.conf.Maintenance),

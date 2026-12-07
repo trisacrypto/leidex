@@ -15,7 +15,7 @@ import (
 // All environment variables will have this prefix unless otherwise defined in struct
 // tags. For example, the conf.LogLevel environment variable will be {{Prefix}}_LOG_LEVEL
 // because of this prefix and the split_words struct tag in the conf below.
-const Prefix = "svc"
+const Prefix = "leidex"
 
 // Config contains all of the configuration parameters for the HTTP server which
 // are loaded from the environment and should be validated before use.

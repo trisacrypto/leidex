@@ -8,8 +8,8 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"
 	"go.rtnl.ai/gimlet/logger"
-	"go.rtnl.ai/go-service-template/pkg"
-	"go.rtnl.ai/go-service-template/pkg/api/v1"
+	"github.com/trisacrypto/leidex/pkg"
+	"github.com/trisacrypto/leidex/pkg/api/v1"
 )
 
 const (

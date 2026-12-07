@@ -16,7 +16,7 @@ import (
 	"go.opentelemetry.io/otel/sdk/trace"
 	semconv "go.opentelemetry.io/otel/semconv/v1.37.0"
 
-	"go.rtnl.ai/go-service-template/pkg"
+	"github.com/trisacrypto/leidex/pkg"
 )
 
 func newResource(ctx context.Context) (*resource.Resource, error) {

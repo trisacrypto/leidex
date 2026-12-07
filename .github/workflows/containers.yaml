@@ -10,8 +10,8 @@ on:
       - main
 
 jobs:
-  go-service-template:
-    name: go-service-template
+  leidex:
+    name: leidex
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
@@ -31,8 +31,8 @@ jobs:
           # list of Docker images to use as basenames for tags
           # this should be configured for each container built
           images: |
-            rotationalio/go-service-template
-            gcr.io/rotationalio-habanero/go-service-template
+            trisacrypto/leidex
+            gcr.io/trisacrypto-habanero/leidex
           tags: |
             type=semver,pattern={{raw}}
             type=semver,pattern={{version}}

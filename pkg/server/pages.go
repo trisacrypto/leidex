@@ -4,7 +4,7 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
-	"go.rtnl.ai/go-service-template/pkg/web/scene"
+	"github.com/trisacrypto/leidex/pkg/web/scene"
 )
 
 func (s *Server) Index(c *gin.Context) {
